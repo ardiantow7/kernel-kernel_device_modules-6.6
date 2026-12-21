@@ -136,7 +136,7 @@ static unsigned int cmdq_client_num;
 static unsigned int cur_backlight = 0;
 struct timespec64 atomic_flush_tval;
 struct timespec64 rdma_sof_tval;
-static void mmqos_hrt_dump(void);
+static void mmqos_hrt_dump(void) {}
 
 bool hdr_en;
 static const char * const crtc_gce_client_str[] = {
