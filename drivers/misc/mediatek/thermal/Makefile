@@ -244,6 +244,8 @@ endif
 
 ifeq ($(CONFIG_THERMAL_CP_SUPPORT),y)
 thermal_monitor-y += common/coolers/mtk_cooler_bcct_cp.o
+else
+thermal_monitor-y += common/coolers/mtk_cooler_bcct_2nd.o
 endif
 
 #thermal_monitor-y += v1/src/mtk_thermal_ipi.o
