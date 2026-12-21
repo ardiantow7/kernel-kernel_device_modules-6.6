@@ -358,7 +358,7 @@ static void mtk_charger_parse_dt(struct mtk_charger *info,
 
 	if (of_property_read_u32(np, "jeita_temp_below_t0_cv", &val) >= 0)
 		info->data.jeita_temp_below_t0_cv = val;
-	if (of_property_read_u32(np, "jeita-temp-below-t0-cv", &val) >= 0)
+	else if (of_property_read_u32(np, "jeita-temp-below-t0-cv", &val) >= 0)
 		info->data.jeita_temp_below_t0_cv = val;
 	else {
 		chr_err("use default JEITA_TEMP_BELOW_T0_CV:%d\n",
@@ -546,7 +546,7 @@ static void mtk_charger_parse_dt(struct mtk_charger *info,
 
 	if (of_property_read_u32(np, "ac_charger_current", &val) >= 0)
 		info->data.ac_charger_current = val;
-	if (of_property_read_u32(np, "ac-charger-current", &val) >= 0)
+	else if (of_property_read_u32(np, "ac-charger-current", &val) >= 0)
 		info->data.ac_charger_current = val;
 	else {
 		chr_err("use default AC_CHARGER_CURRENT:%d\n",
@@ -3646,7 +3646,7 @@ static int mmi_get_battery_age(void)
 {
 	struct mtk_gauge *gauge;
 	struct power_supply *psy;
-	union power_supply_propval val = {0};
+	union power_supply_propval val __maybe_unused = {0};
 
 #ifdef CONFIG_EXTERN_FG_MM8013
 	psy = power_supply_get_by_name("bms");
@@ -3762,7 +3762,7 @@ static int mmi_get_apdo_power(struct mtk_charger *info, bool force)
 		pmax_mw = PPS_60W;
 
 	if (data->ita_max > PPS_6A &&
-	        (pmax_mw !=  MOTO_68W || pmax_mw !=  MOTO_125W)) {
+	        (pmax_mw != MOTO_68W && pmax_mw != MOTO_125W)) {
 		if (pmax_mw < PPS_100W )
 			pmax_mw = MOTO_68W;
 		else
