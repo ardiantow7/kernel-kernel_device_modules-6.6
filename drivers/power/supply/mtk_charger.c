@@ -6007,9 +6007,13 @@ static int  mtk_charger_tcmd_register(struct mtk_charger *cm)
 
 	cm->chg_tcmd_client.get_charger_watt = mtk_charger_tcmd_get_charger_watt;
 
-	ret = moto_chg_tcmd_register(&cm->chg_tcmd_client);
+#if IS_ENABLED(CONFIG_MOTO_CHG_TCMD_SUPPORT)
+  ret = moto_chg_tcmd_register(&cm->chg_tcmd_client);
+#else
+  ret = 0;
+#endif
 
-	return ret;
+  return ret;
 }
 /*==================================================*/
 
