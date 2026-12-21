@@ -143,7 +143,6 @@ struct moving_average {
 	uint8_t tail;
 };
 static struct moving_average moving_average_algo;
-static uint8_t rtc_compensation_suspend;
 
 static void moving_average_filter(struct moving_average *filter,
 		uint64_t ap_time, uint64_t hub_time)
@@ -1808,11 +1807,11 @@ static void mtk_nanohub_restoring_config(void)
 	msleep(1);
 
 	if(14 == motparams->als_nvcfg.alscfg)
-	mtk_nanohub_cfg_to_hub(ID_LIGHT, (uint8_t *)&motparams->als_nvcfg, sizeof(struct mot_als_nvcfg));
+		mtk_nanohub_cfg_to_hub(ID_LIGHT, (uint8_t *)&motparams->als_nvcfg, sizeof(struct mot_als_nvcfg));
 	msleep(1);
 
 	if(15 == motparams->ps_nvcfg.pscfg)
-	mtk_nanohub_cfg_to_hub(ID_PROXIMITY, (uint8_t *)&motparams->ps_nvcfg, sizeof(struct mot_ps_nvcfg));
+		mtk_nanohub_cfg_to_hub(ID_PROXIMITY, (uint8_t *)&motparams->ps_nvcfg, sizeof(struct mot_ps_nvcfg));
 	msleep(1);
 
 #ifdef CONFIG_MOTO_LIGHT_1_SENSOR
@@ -1822,7 +1821,7 @@ static void mtk_nanohub_restoring_config(void)
 	msleep(1);
 
 	if(14 == motparams->als_nvcfg.alscfg)
-	mtk_nanohub_cfg_to_hub(ID_LIGHT_1, (uint8_t *)&motparams->als_nvcfg, sizeof(struct mot_als_nvcfg));
+		mtk_nanohub_cfg_to_hub(ID_LIGHT_1, (uint8_t *)&motparams->als_nvcfg, sizeof(struct mot_als_nvcfg));
 	msleep(1);
 #endif
 #endif
@@ -2783,7 +2782,7 @@ static ssize_t algo_params_store(struct device_driver *ddri,
 
 	memcpy(motparams, buf, sizeof(struct mot_params));
 #ifdef CONFIG_MOTO_ALSPS_PARAMS
-	pr_err("sensor_cfg_to_hub  als_custom %d ps_custom %d\n",sizeof(struct als_custom),sizeof(struct ps_custom));
+	pr_err("sensor_cfg_to_hub  als_custom %zu ps_custom %zu\n",sizeof(struct als_custom),sizeof(struct ps_custom));
 
 	err = mtk_nanohub_cfg_to_hub(ID_LIGHT, (uint8_t *)&motparams->alscustom, sizeof(struct als_custom));
 	if (err < 0)
@@ -3052,7 +3051,9 @@ static int mtk_nanohub_probe(struct platform_device *pdev)
 		goto exit_attr;
 	}
 //moto add
+#ifdef CONFIG_MOTO_ALGO_PARAMS
 	motparams = kzalloc(sizeof(struct mot_params), GFP_KERNEL);
+#endif
 
 	pr_info("init done, data_unit_t:%d, SCP_SENSOR_HUB_DATA:%d\n",
 		(int)sizeof(struct data_unit_t),
