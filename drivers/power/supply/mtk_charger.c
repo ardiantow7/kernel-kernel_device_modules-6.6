@@ -3646,7 +3646,7 @@ static int mmi_get_battery_age(void)
 {
 	struct mtk_gauge *gauge;
 	struct power_supply *psy;
-	union power_supply_propval val = {0};
+	union power_supply_propval val __maybe_unused = {0};
 
 #ifdef CONFIG_EXTERN_FG_MM8013
 	psy = power_supply_get_by_name("bms");
