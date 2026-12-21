@@ -2867,8 +2867,9 @@ err_register_drm_panel_notif_failed:
 	if (msm_drm_unregister_client(&ts->drm_notif))
 		NVT_ERR("Error occurred while unregistering drm_notifier.\n");
 err_register_drm_notif_failed:*/
-//#elif defined(CONFIG_FB)
-#if defined(CONFIG_FB)
+#if defined(CONFIG_DRM_MEDIATEK_V2)
+	/* disp_notifier didaftarkan di akhir probe, tidak perlu unregister di sini */
+#elif defined(CONFIG_FB)
 	if (fb_unregister_client(&ts->fb_notif))
 		NVT_ERR("Error occurred while unregistering fb_notifier.\n");
 err_register_fb_notif_failed:
@@ -2988,7 +2989,9 @@ static void nvt_ts_remove(struct spi_device *client)
 {
 	NVT_LOG("Removing driver...\n");
 
-#if defined(CONFIG_DRM_PANEL)
+#if defined(CONFIG_DRM_MEDIATEK_V2)
+	/* opsional: panggil mtk_disp_notifier_unregister(&ts->disp_notifier) jika ada di mtk_disp_notify.h */
+#elif defined(CONFIG_DRM_PANEL)
 /*	if (active_panel) {
 		if (drm_panel_notifier_unregister(active_panel, &ts->drm_panel_notif))
 			NVT_ERR("Error occurred while unregistering drm_panel_notifier.\n");
@@ -3078,7 +3081,9 @@ static void nvt_ts_shutdown(struct spi_device *client)
 
 	nvt_irq_enable(false);
 
-#if defined(CONFIG_DRM_PANEL)
+#if defined(CONFIG_DRM_MEDIATEK_V2)
+	/* opsional: panggil mtk_disp_notifier_unregister(&ts->disp_notifier) jika ada di mtk_disp_notify.h */
+#elif defined(CONFIG_DRM_PANEL)
 /*	if (active_panel) {
 		if (drm_panel_notifier_unregister(active_panel, &ts->drm_panel_notif))
 			NVT_ERR("Error occurred while unregistering drm_panel_notifier.\n");
